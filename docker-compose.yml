@@ -1,0 +1,40 @@
+# FixIt Campus - three containers: database, backend (API), frontend (web server)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-fixit}
+      POSTGRES_USER: ${DB_USER:-fixit}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-fixit_dev_pw}
+    volumes:
+      - pgdata:/var/lib/postgresql/data              # data survives restarts
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # schema + seed data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-fixit} -d ${DB_NAME:-fixit}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-fixit}
+      DB_USER: ${DB_USER:-fixit}
+      DB_PASSWORD: ${DB_PASSWORD:-fixit_dev_pw}
+      STAFF_KEY: ${STAFF_KEY:-staff123}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"      # exposed so the API can be tested with curl
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"        # open http://localhost:8080
+
+volumes:
+  pgdata:
