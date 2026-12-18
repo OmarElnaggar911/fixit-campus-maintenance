@@ -1,0 +1,12 @@
+$ curl -X POST http://localhost:3000/api/requests -H Content-Type: application/json -d {"title":"","category":"magic"}
+
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 315
+ETag: W/"13b-NtOLvCEzxEQEYtzVu0gMYWxb//w"
+Date: Fri, 18 Dec 2026 19:59:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Validation failed","details":["Title must be between 3 and 100 characters","Description must be between 10 and 1000 characters","Location must be between 2 and 100 characters","Name must be between 2 and 60 characters","Category must be one of: electrical, plumbing, network, furniture, cleaning, other"]}

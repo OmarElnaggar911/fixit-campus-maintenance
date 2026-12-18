@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FixIt Campus - Maintenance Request Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div>
+      <h1>FixIt Campus</h1>
+      <p>Report and track campus maintenance problems</p>
+    </div>
+
+    <!-- Staff sign-in: the key is sent with staff-only requests -->
+    <form id="staff-form" class="staff-form" aria-label="Staff sign in">
+      <label for="staff-key">Staff key</label>
+      <input type="password" id="staff-key" autocomplete="off">
+      <button type="submit" id="staff-login">Sign in</button>
+      <button type="button" id="staff-logout" hidden>Sign out</button>
+      <span id="staff-status" class="staff-status"></span>
+    </form>
+  </header>
+
+  <main id="main">
+    <!-- Messages are announced to screen readers (aria-live) -->
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <!-- J1: Browse / search / filter -->
+    <section aria-labelledby="browse-title">
+      <h2 id="browse-title">Browse requests</h2>
+
+      <form id="filter-form" class="filter-form">
+        <div class="field">
+          <label for="f-search">Search</label>
+          <input type="search" id="f-search" placeholder="Title, description or location">
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status">
+            <option value="">All</option>
+            <option value="open">Open</option>
+            <option value="in_progress">In progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-category">Category</label>
+          <select id="f-category">
+            <option value="">All</option>
+            <option value="electrical">Electrical</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="network">Network</option>
+            <option value="furniture">Furniture</option>
+            <option value="cleaning">Cleaning</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit">Apply</button>
+        <button type="button" id="filter-reset">Reset</button>
+      </form>
+
+      <p id="count" class="count"></p>
+      <ul id="request-list" class="request-list"></ul>
+    </section>
+
+    <!-- J2: Create / submit -->
+    <section aria-labelledby="new-title">
+      <h2 id="new-title">Report a problem</h2>
+      <form id="new-form" class="new-form">
+        <div class="field">
+          <label for="n-title">Title</label>
+          <input type="text" id="n-title" name="title" required minlength="3" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="n-description">Description</label>
+          <textarea id="n-description" name="description" rows="4" required minlength="10" maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label for="n-category">Category</label>
+          <select id="n-category" name="category" required>
+            <option value="">Choose...</option>
+            <option value="electrical">Electrical</option>
+            <option value="plumbing">Plumbing</option>
+            <option value="network">Network</option>
+            <option value="furniture">Furniture</option>
+            <option value="cleaning">Cleaning</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-location">Location</label>
+          <input type="text" id="n-location" name="location" required minlength="2" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="n-priority">Priority</label>
+          <select id="n-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="n-name">Your name</label>
+          <input type="text" id="n-name" name="reporter_name" required minlength="2" maxlength="60">
+        </div>
+        <button type="submit">Submit request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">FixIt Campus - CSE362c Web Design Concepts</footer>
+
+  <!-- Template for one request card (copied by JavaScript for each request) -->
+  <template id="request-template">
+    <li class="card">
+      <div class="card-head">
+        <h3 class="card-title"></h3>
+        <span class="badge status"></span>
+      </div>
+      <p class="meta"></p>
+      <p class="desc"></p>
+      <p class="note" hidden></p>
+      <div class="actions" hidden>
+        <label>Staff note <input type="text" class="note-input" maxlength="300"></label>
+        <button type="button" class="btn-progress">Start work</button>
+        <button type="button" class="btn-resolve">Mark resolved</button>
+        <button type="button" class="btn-delete danger">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

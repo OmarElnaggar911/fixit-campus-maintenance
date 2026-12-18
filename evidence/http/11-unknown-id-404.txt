@@ -1,0 +1,12 @@
+$ curl http://localhost:3000/api/requests/999999
+
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 29
+ETag: W/"1d-P5l7jokQoptb6vUGaJB1Jdokrdc"
+Date: Fri, 18 Dec 2026 19:59:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Request not found"}

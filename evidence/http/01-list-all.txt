@@ -1,0 +1,12 @@
+$ curl http://localhost:3000/api/requests
+
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 2254
+ETag: W/"8ce-zxKTGLsxBcunBTnE9NfxeYCKDXA"
+Date: Fri, 18 Dec 2026 19:59:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+[{"id":11,"title":"Evidence request","description":"Created by the evidence script.","category":"other","location":"Lab 1","priority":"medium","reporter_name":"Tester","status":"open","staff_note":"","created_at":"2026-12-18T19:59:05.156Z","updated_at":"2026-12-18T19:59:05.156Z"},{"id":6,"title":"Persist check","description":"Checking data survives restart.","category":"other","location":"Lab","priority":"medium","reporter_name":"Tester","status":"open","staff_note":"","created_at":"2026-12-18T19:58:36.578Z","updated_at":"2026-12-18T19:58:36.578Z"},{"id":5,"title":"Trash not collected","description":"The bins near the cafeteria were not emptied this week.","category":"cleaning","location":"Cafeteria entrance","priority":"medium","reporter_name":"Mariam Khaled","status":"open","staff_note":"","created_at":"2026-12-18T19:58:33.411Z","updated_at":"2026-12-18T19:58:33.411Z"},{"id":4,"title":"Broken chair","description":"Chair number 14 in lecture hall C has a broken leg.","category":"furniture","location":"Lecture Hall C","priority":"low","reporter_name":"Youssef Adel","status":"resolved","staff_note":"Chair replaced.","created_at":"2026-12-18T19:58:33.411Z","updated_at":"2026-12-18T19:58:33.411Z"},{"id":3,"title":"Wi-Fi not working in lab 3","description":"No Wi-Fi signal at all inside computer lab 3 since yesterday.","category":"network","location":"Lab 3","priority":"high","reporter_name":"Nour Mostafa","status":"open","staff_note":"","created_at":"2026-12-18T19:58:33.411Z","updated_at":"2026-12-18T19:58:33.411Z"},{"id":2,"title":"Water leak in restroom","description":"The sink tap in the men restroom keeps leaking water on the floor.","category":"plumbing","location":"Building A, ground floor","priority":"high","reporter_name":"Omar Hassan","status":"in_progress","staff_note":"Plumber assigned.","created_at":"2026-12-18T19:58:33.411Z","updated_at":"2026-12-18T19:58:33.411Z"},{"id":1,"title":"Broken light in corridor","description":"The ceiling light on the 2nd floor corridor flickers and turns off.","category":"electrical","location":"Building B, 2nd floor","priority":"medium","reporter_name":"Sara Ali","status":"open","staff_note":"","created_at":"2026-12-18T19:58:33.411Z","updated_at":"2026-12-18T19:58:33.411Z"}]

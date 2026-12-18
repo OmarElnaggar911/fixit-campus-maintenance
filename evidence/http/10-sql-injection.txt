@@ -1,0 +1,12 @@
+$ curl -G http://localhost:3000/api/requests --data-urlencode search=' OR 1=1; DROP TABLE requests;--
+
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 2
+ETag: W/"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w"
+Date: Fri, 18 Dec 2026 19:59:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+[]

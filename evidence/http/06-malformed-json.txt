@@ -1,0 +1,12 @@
+$ curl -X POST http://localhost:3000/api/requests -H Content-Type: application/json -d {bad
+
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 26
+ETag: W/"1a-rCvUVKE9XRPlEbwk5NGm8Geuu0c"
+Date: Fri, 18 Dec 2026 19:59:31 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Malformed JSON"}

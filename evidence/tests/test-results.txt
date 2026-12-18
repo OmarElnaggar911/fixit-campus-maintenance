@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: GET /api/requests returns a list (J1)
+ok 1 - GET /api/requests returns a list (J1)
+  ---
+  duration_ms: 43.751198
+  type: 'test'
+  ...
+# Subtest: filter by status only returns that status
+ok 2 - filter by status only returns that status
+  ---
+  duration_ms: 5.084864
+  type: 'test'
+  ...
+# Subtest: invalid filter value returns 400
+ok 3 - invalid filter value returns 400
+  ---
+  duration_ms: 6.669489
+  type: 'test'
+  ...
+# Subtest: SQL injection attempt in search is harmless
+ok 4 - SQL injection attempt in search is harmless
+  ---
+  duration_ms: 12.645628
+  type: 'test'
+  ...
+# Subtest: POST valid request returns 201 and the data is really stored (J2)
+ok 5 - POST valid request returns 201 and the data is really stored (J2)
+  ---
+  duration_ms: 19.996267
+  type: 'test'
+  ...
+# Subtest: POST invalid request returns 400 and stores nothing
+ok 6 - POST invalid request returns 400 and stores nothing
+  ---
+  duration_ms: 11.948643
+  type: 'test'
+  ...
+# Subtest: malformed JSON returns 400
+ok 7 - malformed JSON returns 400
+  ---
+  duration_ms: 7.033498
+  type: 'test'
+  ...
+# Subtest: status change without staff key returns 401
+ok 8 - status change without staff key returns 401
+  ---
+  duration_ms: 2.037742
+  type: 'test'
+  ...
+# Subtest: unknown id returns 404
+ok 9 - unknown id returns 404
+  ---
+  duration_ms: 4.939512
+  type: 'test'
+  ...
+# Subtest: BUSINESS RULE: full workflow and forbidden transitions (J3)
+ok 10 - BUSINESS RULE: full workflow and forbidden transitions (J3)
+  ---
+  duration_ms: 34.457372
+  type: 'test'
+  ...
+# Subtest: HTML/script text is stored as plain text (frontend escapes it)
+ok 11 - HTML/script text is stored as plain text (frontend escapes it)
+  ---
+  duration_ms: 4.380135
+  type: 'test'
+  ...
+# Subtest: DELETE without key returns 401, with key returns 204
+ok 12 - DELETE without key returns 401, with key returns 204
+  ---
+  duration_ms: 8.099653
+  type: 'test'
+  ...
+# Subtest: valid request passes and priority defaults to medium
+ok 13 - valid request passes and priority defaults to medium
+  ---
+  duration_ms: 1.113849
+  type: 'test'
+  ...
+# Subtest: empty body fails with several errors
+ok 14 - empty body fails with several errors
+  ---
+  duration_ms: 0.164011
+  type: 'test'
+  ...
+# Subtest: invalid category is rejected
+ok 15 - invalid category is rejected
+  ---
+  duration_ms: 0.089328
+  type: 'test'
+  ...
+# Subtest: title longer than 100 characters is rejected
+ok 16 - title longer than 100 characters is rejected
+  ---
+  duration_ms: 0.091623
+  type: 'test'
+  ...
+# Subtest: non-string values are rejected
+ok 17 - non-string values are rejected
+  ---
+  duration_ms: 0.152948
+  type: 'test'
+  ...
+# Subtest: BUSINESS RULE: only forward transitions are allowed
+ok 18 - BUSINESS RULE: only forward transitions are allowed
+  ---
+  duration_ms: 0.087088
+  type: 'test'
+  ...
+# Subtest: BUSINESS RULE: resolving needs a staff note
+ok 19 - BUSINESS RULE: resolving needs a staff note
+  ---
+  duration_ms: 0.205287
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 253.944482
